@@ -6,7 +6,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 
-class UserPasswordMail extends Mailable
+class UserRegisteredMail extends Mailable
 {
     use Queueable, SerializesModels;
 

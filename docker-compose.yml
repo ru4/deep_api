@@ -4,8 +4,9 @@ services:
     # web
     ####################################################################################################
     web:
-        build: .docker/php
+        build: .
         container_name: web
+        restart: always
         image: deep_api
         ports:
             - 5173:5173
@@ -14,14 +15,19 @@ services:
             - .:/var/www:cached
         networks:
             - deep_network
+        depends_on:
+            mysql:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
 
+        command: bash -c "php artisan migrate --seed && php-fpm"
     ####################################################################################################
     # queue_worker
     ####################################################################################################
     queue_worker:
         image: deep_api
         container_name: queue_worker
-
         restart: always
         command: php artisan queue:work redis
         networks:
@@ -56,6 +62,12 @@ services:
         container_name: mysql
         ports:
             - 3306:3306
+        healthcheck:
+            test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "--silent" ]
+            interval: 10s
+            retries: 5
+            start_period: 30s
+            timeout: 5s
         volumes:
             - db_data:/var/lib/mysql
             - .docker/logs:/var/log/mysql
@@ -92,6 +104,23 @@ services:
             - redis_data:/data
         ports:
             - 6379:6379
+        healthcheck:
+            test: [ "CMD", "redis-cli", "ping" ]
+            interval: 10s
+            retries: 5
+            start_period: 30s
+            timeout: 5s
+        networks:
+            - deep_network
+
+    ####################################################################################################
+    # Mailpit (for email testing)
+    ####################################################################################################
+    mail:
+        image: axllent/mailpit:latest
+        ports:
+            - 8025:8025
+            - 1025:1025
         networks:
             - deep_network
 

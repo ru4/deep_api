@@ -16,6 +16,14 @@ class AdminUserSeeder extends Seeder
      */
     public function run()
     {
+        // Check if the admin user already exists
+        $existingAdmin = User::where('email', 'admin@example.com')->first();
+
+        if ($existingAdmin) {
+            $this->command->info('An admin user already exists.');
+            return;
+        }
+
         // Generate a random password
         $randomPassword = Str::random(12);
 
@@ -26,7 +34,7 @@ class AdminUserSeeder extends Seeder
             'password' => Hash::make($randomPassword), // Store the hashed password
             'role' => User::ROLES['admin'],
         ]);
-
+        
         // Output the password in the console
         $this->command->info('Admin user created.');
         $this->command->info('Email: ' . $admin->email);

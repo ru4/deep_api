@@ -1,8 +1,8 @@
 FROM php:8.3-fpm
 
-COPY php.ini /usr/local/etc/php/
-COPY docker.conf /usr/local/etc/php-fpm.d/docker.conf
-COPY .bashrc /root/
+COPY .docker/php/php.ini /usr/local/etc/php/
+COPY .docker/php/docker.conf /usr/local/etc/php-fpm.d/docker.conf
+COPY .docker/php/.bashrc /root/
 
 # mix
 RUN apt-get update \
@@ -30,7 +30,7 @@ RUN pecl install pcov && docker-php-ext-enable pcov
 # && docker-php-ext-enable xdebug \
 # && echo ";zend_extension=xdebug" > /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
 RUN pecl install xdebug
-COPY ./xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
+COPY .docker/php/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
 
 
 # Composer
@@ -50,3 +50,9 @@ RUN git clone https://github.com/seebi/dircolors-solarized
 
 EXPOSE 5173
 WORKDIR /var/www
+
+#for dev
+COPY . .
+RUN chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache
+RUN chmod -R 775 /var/www/storage /var/www/bootstrap/cache
+RUN composer install

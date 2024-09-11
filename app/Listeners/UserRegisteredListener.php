@@ -5,7 +5,7 @@ use App\Events\UserRegisteredEvent;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
-use App\Mail\UserPasswordMail;
+use App\Mail\UserRegisteredMail;
 use Illuminate\Queue\InteractsWithQueue;
 
 class UserRegisteredListener implements ShouldQueue
@@ -16,7 +16,7 @@ class UserRegisteredListener implements ShouldQueue
         Log::info('UserRegisteredListener listener triggered for user: ' . $event->user->email);
 
         // Your email sending logic here
-        Mail::to($event->user->email)->send(new UserPasswordMail($event->user, $event->password));
+        Mail::to($event->user->email)->send(new UserRegisteredMail($event->user, $event->password));
 
 
 

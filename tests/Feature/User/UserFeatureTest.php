@@ -7,7 +7,7 @@ use Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use App\Models\User;
-use App\Mail\UserPasswordMail;
+use App\Mail\UserRegisteredMail;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\PersonalAccessToken;
 use Carbon\Carbon;
@@ -289,7 +289,7 @@ class UserFeatureTest extends TestCase
         resolve(UserRegisteredListener::class)->handle($event);
 
         // Assert that an email was sent
-        Mail::assertSent(UserPasswordMail::class, function ($mail) {
+        Mail::assertSent(UserRegisteredMail::class, function ($mail) {
             return $mail->hasTo('john@example.com');
         });
     }
