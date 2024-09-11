@@ -42,6 +42,7 @@ services:
     nginx:
         image: nginx
         container_name: nginx
+        restart: always
         ports:
             - 80:80
         volumes:
@@ -59,6 +60,7 @@ services:
     mysql:
         image: mysql:8.1
         container_name: mysql
+        restart: always
         ports:
             - 3306:3306
         healthcheck:
@@ -98,6 +100,7 @@ services:
     redis:
         image: redis:latest
         container_name: redis
+        restart: always
         command: redis-server --appendonly yes
         volumes:
             - redis_data:/data
