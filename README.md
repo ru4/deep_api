@@ -26,11 +26,11 @@ Before using the API, ensure you have completed the following steps:
    docker compose exec web composer install
    ```
 
-5. **Run migrations and seed the database** (first-time setup):
+5. **Check logs for admin credentials**:
    ```
-   docker compose exec web php artisan migrate --seed
+   docker compose logs web
    ```
-   This command will create the necessary database tables and seed them with initial data. After running this command, you will receive an admin user's credentials in the terminal. Make sure to save these for logging in as an admin.
+   This command will display the logs for DEEP API. Look for the output containing the admin user's credentials. Make sure to save these for logging in as an admin.
 
 6. (Optional) Run tests:
    ```
