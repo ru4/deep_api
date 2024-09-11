@@ -54,6 +54,9 @@ class UserController extends Controller
         // Authorize the action
         $this->authorize('delete', $user);
 
+        // Delete user's tokens
+        $user->tokens()->delete();
+
         $user->delete();
 
         return response()->json([
