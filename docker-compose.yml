@@ -20,6 +20,9 @@ services:
                 condition: service_healthy
 
         command: bash -c "php artisan migrate --seed && php-fpm"
+        volumes:
+            - laravel_data:/var/www
+
     ####################################################################################################
     # queue_worker
     ####################################################################################################
@@ -32,8 +35,6 @@ services:
             - deep_network
         depends_on:
             - web
-        volumes:
-            - .:/var/www:cached
 
     ####################################################################################################
     # Nginx
@@ -44,7 +45,7 @@ services:
         ports:
             - 80:80
         volumes:
-            - .:/var/www
+            - laravel_data:/var/www
             - .docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
             - .docker/nginx/nginx.conf:/etc/nginx/nginx.conf
         depends_on:
@@ -125,6 +126,7 @@ services:
 volumes:
     db_data:
     redis_data:
+    laravel_data:
 
 
 networks:
